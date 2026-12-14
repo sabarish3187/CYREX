@@ -1,0 +1,79 @@
+{
+  "note": "This file mirrors the law definitions in law_matcher.py. Edit both if updating.",
+  "version": "2024",
+  "source": "IT Act 2000 (as amended), IPC, CERT-In Rules 2022, DPDP Act 2023",
+  "laws": [
+    {
+      "id": "IT_Act_66",
+      "title": "IT Act 2000 — Section 66: Computer Related Offences",
+      "penalty": "Imprisonment up to 3 years OR fine up to Rs. 5 lakh OR both",
+      "keywords": ["unauthorized access", "hacking", "intrusion", "failed password"]
+    },
+    {
+      "id": "IT_Act_66B",
+      "title": "IT Act 2000 — Section 66B: Receiving Stolen Computer Resource",
+      "penalty": "Imprisonment up to 3 years OR fine up to Rs. 1 lakh OR both",
+      "keywords": ["stolen data", "unauthorized data", "data theft"]
+    },
+    {
+      "id": "IT_Act_66C",
+      "title": "IT Act 2000 — Section 66C: Identity Theft",
+      "penalty": "Imprisonment up to 3 years AND fine up to Rs. 1 lakh",
+      "keywords": ["credential", "password", "identity", "phishing"]
+    },
+    {
+      "id": "IT_Act_66D",
+      "title": "IT Act 2000 — Section 66D: Cheating by Personation Using Computer",
+      "penalty": "Imprisonment up to 3 years AND fine up to Rs. 1 lakh",
+      "keywords": ["phishing", "fraud", "fake", "spoof", "impersonation"]
+    },
+    {
+      "id": "IT_Act_66E",
+      "title": "IT Act 2000 — Section 66E: Violation of Privacy",
+      "penalty": "Imprisonment up to 3 years OR fine up to Rs. 2 lakh OR both",
+      "keywords": ["privacy", "image", "video", "surveillance", "spy"]
+    },
+    {
+      "id": "IT_Act_66F",
+      "title": "IT Act 2000 — Section 66F: Cyber Terrorism",
+      "penalty": "Imprisonment up to LIFE",
+      "keywords": ["critical infrastructure", "DDoS", "denial of service", "power grid"]
+    },
+    {
+      "id": "IT_Act_43",
+      "title": "IT Act 2000 — Section 43: Penalty for Damage to Computer",
+      "penalty": "Compensation up to Rs. 1 crore to affected party",
+      "keywords": ["malware", "virus", "ransomware", "damage", "unauthorized"]
+    },
+    {
+      "id": "IT_Act_72",
+      "title": "IT Act 2000 — Section 72: Breach of Confidentiality",
+      "penalty": "Imprisonment up to 2 years OR fine up to Rs. 1 lakh OR both",
+      "keywords": ["data breach", "leak", "disclosure", "exfiltration", "confidential"]
+    },
+    {
+      "id": "IPC_420",
+      "title": "IPC Section 420: Cheating and Dishonestly Inducing Delivery",
+      "penalty": "Imprisonment up to 7 years AND fine",
+      "keywords": ["fraud", "cheating", "financial", "online fraud", "scam"]
+    },
+    {
+      "id": "IPC_379",
+      "title": "IPC Section 379: Theft",
+      "penalty": "Imprisonment up to 3 years OR fine OR both",
+      "keywords": ["data theft", "stolen", "exfiltration"]
+    },
+    {
+      "id": "CERT_IN_2022",
+      "title": "CERT-In Incident Reporting Rules 2022",
+      "penalty": "Rs. 1 lakh/day non-compliance up to Rs. 1 crore",
+      "keywords": ["breach", "ransomware", "incident", "attack"]
+    },
+    {
+      "id": "DPDP_Act_2023",
+      "title": "Digital Personal Data Protection Act 2023",
+      "penalty": "Up to Rs. 250 crore for data breaches",
+      "keywords": ["personal data", "PII", "user data", "privacy breach"]
+    }
+  ]
+}

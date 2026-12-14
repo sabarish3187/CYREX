@@ -1,0 +1,26 @@
+# Data & Sessions
+sessions_data/
+uploads/
+reports/
+cyberwing_backup/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Project Specific
+documentation/
+context/
+CYBERWING_M5_PRO_CONTEXT.md
+
+# IDEs
+.vscode/
+.idea/

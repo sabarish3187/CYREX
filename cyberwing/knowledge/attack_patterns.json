@@ -1,0 +1,131 @@
+{
+    "note": "Professional Forensic Attack Knowledge Base - Extended - Chennai Cyber Wing",
+    "version": "v1.2-merged",
+    "attacks": {
+        "Brute Force": {
+            "title": "Brute Force / Credential Stuffing",
+            "description": "Systematic attempt to gain access by trying all possible passwords or using leaked credentials. Common on SSH (Port 22) and RDP (3389).",
+            "impact": "Full account takeover, unauthorized access to sensitive files, and potential for lateral movement.",
+            "mitigation": "Enable account lockout policies, implement Multi-Factor Authentication (MFA), and use fail2ban.",
+            "legal_ref": "IT Act Section 66C: Identity Theft; IT Act Section 66: Hacking.",
+            "indicators": [
+                "failed password",
+                "authentication failure",
+                "invalid user",
+                "brute force"
+            ]
+        },
+        "SQL Injection": {
+            "title": "SQL Injection (SQLi)",
+            "description": "Exploiting unsanitized input to execute arbitrary SQL commands on the database.",
+            "impact": "Unauthorized data disclosure, modification of administrative records, or total database deletion.",
+            "mitigation": "Use prepared statements (parameterized queries) and strict input validation.",
+            "legal_ref": "IT Act Section 43: Damage to Computer; IT Act Section 66: Hacking.",
+            "indicators": [
+                "sqli",
+                "sql injection",
+                "union select",
+                "order by"
+            ]
+        },
+        "Phishing": {
+            "title": "Phishing & Social Engineering",
+            "description": "Masquerading as a trustworthy entity to steal credentials or deliver malware via electronic communication.",
+            "impact": "Credential theft, financial loss, and malware deployment.",
+            "mitigation": "Employee awareness, SPF/DKIM/DMARC implementation, and MFA.",
+            "legal_ref": "IT Act Section 66D: Personation using Computer; IPC Section 420: Cheating.",
+            "indicators": [
+                "phishing",
+                "spear phish",
+                "malicious attachment",
+                "fake login"
+            ]
+        },
+        "Privilege Escalation": {
+            "title": "Privilege Escalation / Lateral Movement",
+            "description": "Gaining higher-level permissions (e.g., Root/System) from a low-privilege account via exploits or misconfigurations.",
+            "impact": "Full system control, circumvention of security audits, and deployment of rootkits.",
+            "mitigation": "Patch management, principle of least privilege, and auditing sudoers configuration.",
+            "legal_ref": "IT Act Section 66: Hacking/Unauthorized Access; IT Act Section 43: Data Tampering.",
+            "indicators": [
+                "sudo",
+                "privilege escalation",
+                "uac bypass",
+                "exploit",
+                "kernel exploit"
+            ]
+        },
+        "Data Exfiltration": {
+            "title": "Data Exfiltration / Unauthorized Transfer",
+            "description": "Unauthorized transfer of sensitive data from a secure environment to an external attacker-controlled server.",
+            "impact": "Breach of confidentiality, violation of DPDP Act 2023, and massive IP loss.",
+            "mitigation": "DLP solutions, network monitoring, and blocking unauthorized exfiltration protocols (FTP/Wget).",
+            "legal_ref": "IT Act Section 66B: Stolen Computer Resource; DPDP Act 2023.",
+            "indicators": [
+                "wget",
+                "curl",
+                "upload",
+                "exfil",
+                "data transfer",
+                "ftp upload"
+            ]
+        },
+        "Ransomware": {
+            "title": "Ransomware / Data Destruction",
+            "description": "Malicious software designed to block access to a computer system until a sum of money is paid or data is destroyed.",
+            "impact": "Business disruption, irreversible data loss, and extortion demands.",
+            "mitigation": "Immutable offsite backups, EDR solutions, and disabling SMBv1.",
+            "legal_ref": "IT Act Section 43: Data Destruction/Malware; IPC Section 384: Extortion.",
+            "indicators": [
+                "ransomware",
+                "encrypt",
+                ".locked",
+                "ransom note",
+                "rm -rf",
+                "shred"
+            ]
+        },
+        "Active Scanning": {
+            "title": "Active Reconnaissance / Scanning",
+            "description": "Probing a target network to discover active hosts, open ports, and vulnerable services using tools like Nmap.",
+            "impact": "Information leakage about network architecture, facilitating targeted follow-up attacks.",
+            "mitigation": "Implement IDS/IPS, configure firewalls to drop unrecognized probes, and use honeypots.",
+            "legal_ref": "IT Act Section 66: Unauthorized Access attempt.",
+            "indicators": [
+                "nmap",
+                "masscan",
+                "scan",
+                "port sweep"
+            ]
+        },
+        "Malware Persistence": {
+            "title": "Malware Persistence / Backdoor",
+            "description": "Techniques used by attackers to maintain access to a system across restarts by modifying startup processes.",
+            "impact": "Long-term stealth access, recurring infestations, and data leakage.",
+            "mitigation": "Monitor registry run keys, audit scheduled tasks (cron/schtasks), and use secure boot.",
+            "legal_ref": "IT Act Section 66: Computer Contamination; Section 43.",
+            "indicators": [
+                "cron",
+                "schtasks",
+                "task scheduler",
+                "crontab",
+                "systemd",
+                "service install",
+                "autorun"
+            ]
+        },
+        "Network Denial of Service": {
+            "title": "Denial of Service (DoS/DDoS)",
+            "description": "Overwhelming a network or server with a flood of traffic to make it unavailable to legitimate users.",
+            "impact": "Service downtime, financial loss for e-commerce, and operational paralysis.",
+            "mitigation": "Cloud-based DDoS protection, traffic rate limiting, and hardening network stacks.",
+            "legal_ref": "IT Act Section 43(f): Denial of Access; IPC Section 425: Mischief.",
+            "indicators": [
+                "ddos",
+                "dos attack",
+                "flood",
+                "amplification"
+            ]
+        }
+    }
+}

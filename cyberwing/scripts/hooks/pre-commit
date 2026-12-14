@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Cyrex pre-commit gate: py_compile + ruff on staged Python files.
+# Enable once with:  git config core.hooksPath cyberwing/scripts/hooks
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+PY="$ROOT/venv/bin/python"
+[ -x "$PY" ] || PY="python3"
+
+staged="$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.py$' || true)"
+[ -z "$staged" ] && exit 0
+
+echo "[pre-commit] py_compile"
+# shellcheck disable=SC2086
+"$PY" -m py_compile $staged
+
+echo "[pre-commit] ruff"
+"$PY" -m ruff check --quiet $staged || { echo "[pre-commit] ruff failed"; exit 1; }
+
+echo "[pre-commit] ok"

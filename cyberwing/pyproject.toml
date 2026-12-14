@@ -1,0 +1,23 @@
+[project]
+name = "cyrex"
+version = "2.0.0"
+description = "Offline AI cyber-forensics platform (FastAPI + LangGraph + local LLM)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+# Legacy modules predate the refactor; lint new v2 code strictly, keep old code compiling.
+extend-exclude = ["qdrant_data", "sessions_data", "uploads", "reports"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+# F401 unused-import and E501 line-length are noisy across the legacy tree; the
+# pre-commit hook enforces the important gate (syntax + undefined names) globally.
+ignore = ["E501", "E402", "F401", "E701", "E702", "E722", "E741"]

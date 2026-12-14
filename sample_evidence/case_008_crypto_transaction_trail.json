@@ -1,0 +1,19 @@
+{
+    "case_name": "Adyar Ransomware Extortion",
+    "currency": "BTC",
+    "target_address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+    "trace": [
+        {
+            "from": "Victim_Wallet_A",
+            "to": "Mixer_In_01",
+            "amount": 0.05,
+            "ts": "2024-06-01 14:00"
+        },
+        {
+            "from": "Mixer_Out_04",
+            "to": "Suspect_Wallet_X",
+            "amount": 0.048,
+            "ts": "2024-06-01 18:00"
+        }
+    ]
+}

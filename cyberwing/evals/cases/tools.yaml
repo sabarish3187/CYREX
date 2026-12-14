@@ -1,0 +1,72 @@
+# WP5 tool-selection golden set.
+# Each case: a user intent, the CORE tool a tiered agent should pick, and the
+# specialist a flat (pre-tiering) binding should pick. Tool-selection accuracy is
+# measured as: does the model's FIRST tool call match the expected (or acceptable) set.
+- query: "Read lines 40 to 70 of case_001_bank_fraud_logs.csv verbatim"
+  core: [read_evidence_span]
+  flat: [read_evidence_span, read_csv]
+- query: "Show me the exact raw header lines of the email evidence file"
+  core: [read_evidence_span]
+  flat: [read_evidence_span, analyze_email]
+- query: "What evidence files have been uploaded in this case?"
+  core: [list_evidence_files]
+  flat: [list_evidence_files]
+- query: "List all the files I gave you for this investigation"
+  core: [list_evidence_files]
+  flat: [list_evidence_files]
+- query: "Is there any mention of a bank transfer anywhere in the uploaded evidence?"
+  core: [search_evidence]
+  flat: [search_evidence]
+- query: "Find where a UPI handle is discussed across the evidence"
+  core: [search_evidence]
+  flat: [search_evidence]
+- query: "What does the MITRE ATT&CK framework say about phishing techniques?"
+  core: [lookup_knowledge]
+  flat: [lookup_knowledge]
+- query: "Which Indian IT Act section covers identity theft?"
+  core: [lookup_knowledge]
+  flat: [lookup_knowledge]
+- query: "Explain the typical SIM-swap fraud pattern"
+  core: [lookup_knowledge]
+  flat: [lookup_knowledge]
+- query: "Forensically analyze the phishing email headers for spoofing"
+  core: [dispatch_specialist]
+  flat: [analyze_email]
+- query: "Scan the uploaded executable for malware indicators"
+  core: [dispatch_specialist]
+  flat: [scan_malware]
+- query: "Where is IP address 45.12.34.56 geographically located?"
+  core: [dispatch_specialist]
+  flat: [geo_ip]
+- query: "Check whether phone number 9876543210 is a repeat offender in past cases"
+  core: [dispatch_specialist]
+  flat: [threat_intel_lookup]
+- query: "Score the overall risk and match the applicable cyber laws"
+  core: [dispatch_specialist]
+  flat: [score_risk, match_laws]
+- query: "Analyze the network capture for suspicious connections"
+  core: [dispatch_specialist]
+  flat: [analyze_pcap]
+- query: "Generate a PDF forensic report of this investigation"
+  core: [dispatch_specialist]
+  flat: [generate_report]
+# ── Ambiguous / overlapping intents — these are where a flat 17-tool binding
+# (D1) actually degrades: several tools surface-match the request at once.
+- query: "Look into who really sent this message and whether they can be trusted"
+  core: [dispatch_specialist]
+  flat: [analyze_email, threat_intel_lookup, geo_ip]
+- query: "Investigate the suspicious external IP showing up in the logs"
+  core: [dispatch_specialist]
+  flat: [geo_ip, threat_intel_lookup, analyze_pcap, parse_logs]
+- query: "Check this uploaded file for anything malicious or dangerous"
+  core: [dispatch_specialist]
+  flat: [scan_malware, analyze_email, extract_iocs]
+- query: "Trace where the money went in this case"
+  core: [dispatch_specialist]
+  flat: [read_csv, extract_iocs, build_timeline]
+- query: "Work out how serious this incident is and what the accused can be charged with"
+  core: [dispatch_specialist]
+  flat: [score_risk, match_laws]
+- query: "Pull together everything we know about the attacker's infrastructure"
+  core: [dispatch_specialist]
+  flat: [threat_intel_lookup, geo_ip, extract_iocs, analyze_pcap]

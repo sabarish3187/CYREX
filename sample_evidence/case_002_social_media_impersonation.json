@@ -1,0 +1,29 @@
+{
+    "case_id": "CCW-2024-002",
+    "victim": "Vijay Kumar",
+    "reported_platform": "Instagram",
+    "suspect_profiles": [
+        {
+            "username": "vj_kumar_official_real",
+            "followers": 12,
+            "created_at": "2024-05-12"
+        },
+        {
+            "username": "vj_kumar_chennai_wings",
+            "followers": 5,
+            "created_at": "2024-05-14"
+        }
+    ],
+    "evidence_messages": [
+        {
+            "from": "vj_kumar_official_real",
+            "to": "victim_friend_01",
+            "content": "Hey, I need 5000 Rs urgently for a medical emergency. GPay to 9840XXXXXX"
+        },
+        {
+            "from": "vj_kumar_official_real",
+            "to": "victim_friend_02",
+            "content": "Brother, can you help with a small loan? Pay tomorrow."
+        }
+    ]
+}

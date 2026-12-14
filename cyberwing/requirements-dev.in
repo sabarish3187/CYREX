@@ -1,0 +1,4 @@
+# Cyrex dev/test tooling — not installed in the offline runtime image
+pytest>=8.0
+pytest-asyncio>=0.24
+ruff>=0.6
